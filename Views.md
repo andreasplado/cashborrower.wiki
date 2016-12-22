@@ -32,11 +32,21 @@ class StandardResultsSetPagination(PageNumberPagination):
 ## Permission classes
 Permission classes gives ability to give ability to access the requested endpoint for specified users.<br>
 
-# READ example
+## READ example
+READ is used for retrieving data. In most cases it is GET request
 ```
 class MyListView(generics.ListAPIView):
     queryset = MyModel.objects.order_by('-id')
-    serializer_class = public_loan_serializers.LoanSerializer
+    serializer_class = my_model_serializers.MyModelSerializer
     pagination_class = StandardResultsSetPagination
     permission_classes = (permissions.AllowAny,)
+```
+
+## WRITE example
+WRITE is used for posting data. In most cases it is POST request
+```
+class MyAddAPIView(generics.CreateAPIView):
+    queryset = MyModel.objects.filter(isLoanPrivate=False).order_by('-id')
+    serializer_class = public_loan_serializers.MyModelSerializer
+    pagination_class = StandardResultsSetPagination
 ```
