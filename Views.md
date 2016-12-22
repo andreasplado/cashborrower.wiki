@@ -1,0 +1,48 @@
+Views do all the magic for you.<br>
+Querysets and Serialisers needs to be included in djangorestframework views.<br>
+Views help to make **CRUD ** operations to the database.<br>
+There are several different choises for you to make CRUD.<br>
+You can also restrict access to the viewsets with **permission_classes ** field<br><br>
+
+***
+
+
+Viewset can have these primary required fields:
+* queryset
+* serializer_class
+* pagination_class
+* permission_classes
+
+***
+
+
+## Queryset
+Queryset is a set of query that request a data from a database or from the database file.
+This project is using SQLite querys for the queryset.
+
+## Serializer class
+Serializer class is a class that serializes the data for the view. At the moment it serializes the data to JSON format. You can give it whatever format you want to.
+
+## Pagination class
+Pagination class is intended to be for the pagination.
+```
+from rest_framework.pagination import(
+    PageNumberPagination
+)
+class StandardResultsSetPagination(PageNumberPagination):
+    page_size = 10 
+    page_size_query_param = 'page_size'
+    max_page_size = 1000
+```
+
+## Permission classes
+Permission classes gives ability to give ability to access the requested endpoint for specified users.<br>
+
+# READ example
+```
+class MyListView(generics.ListAPIView):
+    queryset = MyModel.objects.order_by('-id')
+    serializer_class = public_loan_serializers.LoanSerializer
+    pagination_class = StandardResultsSetPagination
+    permission_classes = (permissions.AllowAny,)
+```
