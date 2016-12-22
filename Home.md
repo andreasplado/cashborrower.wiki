@@ -32,10 +32,10 @@ If you entered all these successfully you can start adding and controlling data 
 
 ###How To continue developing
 
-1) Make model
-2) Make serializer
-3) Make view
-4) Add the view to the urls.py
+1. Make model<br>
+2. Make serializer
+3. Make view
+4. Add the view to the urls.py
 
 
 ###Need Help?
