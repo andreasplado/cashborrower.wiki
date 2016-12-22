@@ -9,6 +9,7 @@ Viewset can have these primary required fields:
 * serializer_class
 * pagination_class
 * permission_classes
+* lookup_field
 
 ## Queryset
 Queryset is a set of query that request a data from a database or from the database file.
@@ -39,6 +40,9 @@ Permission classes gives ability to give ability to access the requested endpoin
 Shortly it comes handy if you know the basic CRUD methods: GET, POST, PUT<br>
 Now brace yourslves with the generics CRUD views. Please pay attention to th class signature because it is important how you define clas in python (ListAPIView, CreateAPIView and so on).
 
+## Lookup field
+It needs to lookup for the defined field. It is used for updating data.
+
 ## READ example
 READ is used for retrieving data. In most cases it is GET request
 ```
@@ -62,7 +66,16 @@ class MyAddAPIView(generics.CreateAPIView):
 UPDATE is used for updating data. In most cases it is PUT request
 ```
 class MyAddAPIView(generics.CreateAPIView):
-    queryset = MyModel.objects.filter(isLoanPrivate=False).order_by('-id')
+    queryset = MyModel.objects.order_by('-id')
     serializer_class = my_model_serializers.MyModelSerializer
     pagination_class = StandardResultsSetPagination
+```
+
+## UPDATE example
+UPDATE is used for updating data. In most cases it is PUT request
+```
+class MyUpdateAPIView(generics.UpdateAPIView):
+    queryset = MyModel.objects.order_by('-id')
+    serializer_class = public_loan_serializers.LoanSerializer
+    lookup_field = 'id'
 ```
