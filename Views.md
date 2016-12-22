@@ -65,17 +65,17 @@ class MyAddAPIView(generics.CreateAPIView):
 ## UPDATE example
 UPDATE is used for updating data. In most cases it is PUT request
 ```
-class MyAddAPIView(generics.CreateAPIView):
-    queryset = MyModel.objects.order_by('-id')
-    serializer_class = my_model_serializers.MyModelSerializer
-    pagination_class = StandardResultsSetPagination
-```
-
-## UPDATE example
-UPDATE is used for updating data. In most cases it is PUT request
-```
 class MyUpdateAPIView(generics.UpdateAPIView):
     queryset = MyModel.objects.order_by('-id')
-    serializer_class = public_loan_serializers.LoanSerializer
+    serializer_class = my_model_serializers.MyModelSerializer
+    lookup_field = 'id'
+```
+
+## DELETE example
+DELETE is used for updating data. In most cases it is PUT request
+```
+class MyDeleteAPIView(generics.DestroyAPIView):
+    queryset = MyModel.objects.order_by('-id')
+    serializer_class = my_model_serializers.MyModelSerializer
     lookup_field = 'id'
 ```
