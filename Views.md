@@ -11,7 +11,7 @@ Viewset can have these primary required fields:
 * permission_classes
 * lookup_field
 
-## Queryset
+#### Queryset
 Queryset is a set of query that request a data from a database or from the database file.
 This project is using SQLite querys for the queryset.<br>
 Queryset example with filtering boolean value:<br>
@@ -19,10 +19,10 @@ Queryset example with filtering boolean value:<br>
 MyModel.objects.filter(modelfieldboolean=False).order_by('-id')
 ```
 
-## Serializer class
+#### Serializer class
 Serializer class is a class that serializes the data for the view. At the moment it serializes the data to JSON format. You can give it whatever format you want to.
 
-## Pagination class
+#### Pagination class
 Pagination class is intended to be for the pagination.
 ```
 from rest_framework.pagination import(
@@ -34,16 +34,16 @@ class StandardResultsSetPagination(PageNumberPagination):
     max_page_size = 1000
 ```
 
-## Permission classes
+#### Permission classes
 Permission classes gives ability to give ability to access the requested endpoint for specified users.<br>
 
 Shortly it comes handy if you know the basic CRUD methods: GET, POST, PUT<br>
 Now brace yourslves with the generics CRUD views. Please pay attention to th class signature because it is important how you define clas in python (ListAPIView, CreateAPIView and so on).
 
-## Lookup field
+#### Lookup field
 It needs to lookup for the defined field. It is used for updating data.
 
-## READ example
+#### READ example
 READ is used for retrieving data. In most cases it is GET request
 ```
 class MyListView(generics.ListAPIView):
@@ -53,7 +53,7 @@ class MyListView(generics.ListAPIView):
     permission_classes = (permissions.AllowAny,)
 ```
 
-## WRITE example
+#### WRITE example
 WRITE is used for posting data. In most cases it is POST request
 ```
 class MyAddAPIView(generics.CreateAPIView):
@@ -62,7 +62,7 @@ class MyAddAPIView(generics.CreateAPIView):
     pagination_class = StandardResultsSetPagination
 ```
 
-## UPDATE example
+#### UPDATE example
 UPDATE is used for updating data. In most cases it is PUT request
 ```
 class MyUpdateAPIView(generics.UpdateAPIView):
@@ -71,7 +71,7 @@ class MyUpdateAPIView(generics.UpdateAPIView):
     lookup_field = 'id'
 ```
 
-## DELETE example
+#### DELETE example
 DELETE is used for updating data. In most cases it is PUT request
 ```
 class MyDeleteAPIView(generics.DestroyAPIView):
