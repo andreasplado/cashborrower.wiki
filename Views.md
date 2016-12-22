@@ -4,17 +4,11 @@ Views help to make **CRUD ** operations to the database.<br>
 There are several different choises for you to make CRUD.<br>
 You can also restrict access to the viewsets with **permission_classes ** field<br><br>
 
-***
-
-
 Viewset can have these primary required fields:
 * queryset
 * serializer_class
 * pagination_class
 * permission_classes
-
-***
-
 
 ## Queryset
 Queryset is a set of query that request a data from a database or from the database file.
